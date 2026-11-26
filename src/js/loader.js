@@ -1,6 +1,10 @@
-// Terminal loader: types each line with a percentage tied to the typing, then wipes up to reveal the page.
-// Typing clicks and a finish chime play where the browser allows audio.
-// Click, tap or any key skips it. Whether it plays at all is decided by the inline script in <head>.
+// Terminal loader.
+// 1. Gate: one waiting line. The visitor's first click, tap or key press unlocks audio (browsers block
+//    sound until the visitor interacts) and starts the sequence.
+// 2. Typing: each line types with a percentage tied to the typing, with key clicks; a chime on the last line.
+//    Another click, tap or key press during this phase skips straight to the site.
+// 3. Exit: the screen wipes up to reveal the page.
+// Whether the loader shows at all is decided by the inline script in <head>.
 (() => {
   const root = document.documentElement;
   const loader = document.getElementById("loader");
@@ -16,10 +20,13 @@
     ["Almost there, hang on", true],
     ["Welcome to my space", false]
   ];
-  const CHAR_MS = 18;       // time per typed character
+  const GATE_TEXT = matchMedia("(pointer: coarse)").matches ? "Tap to enter" : "Press any key or click to enter";
+  const CHAR_MS = 18;        // time per typed character
   const LINE_PAUSE_MS = 140; // gap between lines
-  const HOLD_MS = 600;      // pause on the last line before the exit
-  const EXIT_MS = 550;      // must match the CSS transition on .loader.is-leaving
+  const HOLD_MS = 600;       // pause on the last line before the exit
+  const EXIT_MS = 550;       // must match the CSS transition on .loader.is-leaving
+  const CLICK_EVERY = 3;     // one key click per 3 typed characters, so fast typing doesn't turn into a buzz
+  const VOLUME = 0.16;
 
   const list = loader.querySelector(".loader-lines");
   // Frame-based wait: setTimeout gets throttled in some browsers, frames don't (and pause off-screen, which is fine).
@@ -28,19 +35,17 @@
     const tick = now => (now >= end ? resolve() : requestAnimationFrame(tick));
     requestAnimationFrame(tick);
   });
-  let done = false;
 
-  // Sound, synthesised with Web Audio (no files). Browsers keep audio locked until the visitor has
-  // interacted with the site, so on most first visits this stays silent by design; it plays where allowed.
-  const sound = (() => {
-    const silent = { click() {}, chime() {}, close() {} };
+  // ---------- Sound (Web Audio, no files). Must be created inside the visitor's click or key press. ----------
+  const SILENT = { click() {}, chime() {}, close() {} };
+  function makeSound() {
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return silent;
+    if (!AC) return SILENT;
     let ctx;
-    try { ctx = new AC(); } catch (e) { return silent; }
+    try { ctx = new AC(); } catch (e) { return SILENT; }
     if (ctx.state !== "running") ctx.resume().catch(() => {});
     const master = ctx.createGain();
-    master.gain.value = 0.16; // overall volume
+    master.gain.value = VOLUME;
     master.connect(ctx.destination);
 
     // A 30 ms burst of decaying noise: through a band-pass filter it reads as a key click.
@@ -83,28 +88,22 @@
       },
       close() { setTimeout(() => ctx.close().catch(() => {}), 1200); } // let the chime ring out
     };
-  })();
-  const CLICK_EVERY = 3; // one click per 3 typed characters, so fast typing doesn't turn into a buzz
-
-  function finish() {
-    if (done) return;
-    done = true;
-    sound.close();
-    loader.classList.add("is-leaving");
-    root.classList.remove("is-loading");
-    loader.addEventListener("transitionend", () => loader.remove(), { once: true });
-    setTimeout(() => loader.remove(), EXIT_MS + 200); // fallback if transitionend never fires
   }
-  loader.addEventListener("pointerdown", finish);
-  addEventListener("keydown", finish, { once: true });
+  let sound = SILENT;
 
-  async function type(text, showPct, isLast) {
+  // ---------- Rows ----------
+  function addRow(showPct) {
     const row = document.createElement("div");
     row.className = "loader-row";
     row.innerHTML =
       '<span class="loader-text"><span class="loader-prompt">&gt;</span> <span class="loader-typed"></span><span class="loader-caret"></span></span>' +
       (showPct ? '<span class="loader-pct">[0%]</span>' : "");
     list.appendChild(row);
+    return row;
+  }
+
+  async function type(text, showPct, isLast) {
+    const row = addRow(showPct);
     const typed = row.querySelector(".loader-typed");
     const pct = row.querySelector(".loader-pct");
 
@@ -113,10 +112,10 @@
     const total = text.length * CHAR_MS;
     let shown = 0;
     for (;;) {
-      if (done) return;
+      if (phase !== "typing") return;
       const k = Math.min(1, (performance.now() - start) / total);
       const n = Math.max(1, Math.round(k * text.length));
-      if (Math.floor(n / CLICK_EVERY) > Math.floor(shown / CLICK_EVERY) || shown === 0) sound.click();
+      if (shown === 0 || Math.floor(n / CLICK_EVERY) > Math.floor(shown / CLICK_EVERY)) sound.click();
       shown = n;
       typed.textContent = text.slice(0, n);
       if (pct) pct.textContent = `[${Math.round((n / text.length) * 100)}%]`;
@@ -126,16 +125,50 @@
     if (!isLast) row.querySelector(".loader-caret").remove();
   }
 
-  (async () => {
+  // ---------- Phases ----------
+  let phase = "gate"; // gate → typing → leaving
+  const gate = addRow(false);
+  gate.classList.add("loader-gate");
+  gate.querySelector(".loader-typed").textContent = GATE_TEXT;
+
+  async function play() {
     for (let i = 0; i < LINES.length; i++) {
       const [text, showPct] = LINES[i];
       const isLast = i === LINES.length - 1;
       await type(text, showPct, isLast);
-      if (done) return;
+      if (phase !== "typing") return;
       if (isLast) sound.chime();
       await sleep(LINE_PAUSE_MS);
     }
     await sleep(HOLD_MS);
     finish();
-  })();
+  }
+
+  function enter() {
+    phase = "typing";
+    sound = makeSound(); // inside the visitor's gesture, so the browser lets it play
+    gate.remove();
+    play();
+  }
+
+  function finish() {
+    if (phase === "leaving") return;
+    phase = "leaving";
+    removeEventListener("keydown", onInput);
+    sound.close();
+    loader.classList.add("is-leaving");
+    root.classList.remove("is-loading");
+    loader.addEventListener("transitionend", () => loader.remove(), { once: true });
+    setTimeout(() => loader.remove(), EXIT_MS + 200); // fallback if transitionend never fires
+  }
+
+  const MODIFIERS = ["Meta", "Control", "Alt", "Shift", "CapsLock", "Fn"];
+  function onInput(e) {
+    // Ignore shortcuts like Cmd+R and lone modifier keys.
+    if (e.type === "keydown" && (e.metaKey || e.ctrlKey || e.altKey || MODIFIERS.includes(e.key))) return;
+    if (phase === "gate") enter();
+    else if (phase === "typing") finish();
+  }
+  loader.addEventListener("pointerdown", onInput);
+  addEventListener("keydown", onInput);
 })();

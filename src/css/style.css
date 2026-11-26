@@ -20,7 +20,7 @@ a { color: inherit; text-underline-offset: 3px; }
   padding: 0 max(20px, env(safe-area-inset-left, 0px));
   background: #111111; color: #c8c8c8;
   font: 400 clamp(12px, 1.1vw, 14px)/1.6 ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  cursor: default; user-select: none;
+  cursor: pointer; user-select: none;
 }
 .loader.is-leaving {
   transform: translateY(-100%);
