@@ -11,9 +11,9 @@
   --term-ink: #D6D6D2;
   --term-dim: #8A8A85;
 
-  --font-display: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Funnel Display", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --gutter: max(20px, env(safe-area-inset-left, 0px));
   color-scheme: light;
@@ -56,7 +56,9 @@ a { color: inherit; text-underline-offset: 3px; }
 .loader-lines { width: min(680px, 100%); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(12px, 1.2vw, 16px); }
 .loader-row { display: flex; justify-content: space-between; gap: 16px; }
 .loader-text { min-width: 0; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
-/* Small phones: shrink so the longest line and its [100%] stay on one line. */
+/* Phones: Martian Mono runs wide, so use its condensed width and step the size down,
+   keeping the longest line and its [100%] on one line. */
+@media (max-width: 599px) { .is-loading .loader, .loader.is-leaving { font-stretch: 75%; } }
 @media (max-width: 399px) { .is-loading .loader, .loader.is-leaving { font-size: 12px; } }
 @media (max-width: 359px) { .is-loading .loader, .loader.is-leaving { font-size: 10.5px; } .loader-row { gap: 10px; } }
 .loader-prompt, .loader-pct { color: var(--term-dim); }

@@ -29,11 +29,14 @@ The tokens live at the top of `src/css/style.css`. Use the tokens in code, never
 
 | Role | Typeface | Weights | Token |
 |---|---|---|---|
-| Headings | Schibsted Grotesk | 800 (display), 600–700 (smaller headings) | `--font-display` |
-| Body and UI | Schibsted Grotesk | 400, 500 | `--font-body` |
-| Mono | JetBrains Mono | 400, 500 | `--font-mono` |
+| Headings | Funnel Display | 800 (display), 600–700 (smaller headings) | `--font-display` |
+| Body and UI | Schibsted Grotesk | 400, 500, 600 | `--font-body` |
+| Mono | Martian Mono | 400, 500 | `--font-mono` |
 
-- Mono is for the loader, labels, metadata, numbers and anything "printed". Not for paragraphs.
+- Mono is for the loader, labels, metadata, numbers and anything "printed". Not for paragraphs. Martian Mono runs wide: it has a width axis (75–112.5%), and the loader uses 75% under 600px so long lines fit on 320px phones.
 - Headings: tight tracking (about -0.035em), line height around 1.
 - All three are free on Google Fonts (SIL Open Font License). They load from Google Fonts for now; self-host them from `src/fonts/` before launch (`vercel.json` already caches `/fonts/`).
 - Type scale: to be set when the first page sections are designed.
+
+### Why not Bricolage Grotesque or JetBrains Mono
+jaykay.design uses exactly that pair, with the same title and Moniepoint/fintech work. Avoid both so the sites don't read alike (see CLAUDE.md). Changed on 26 Nov 2026; the loader originally used JetBrains Mono.

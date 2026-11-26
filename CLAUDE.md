@@ -9,6 +9,6 @@
 - Fix issues across the whole site, not on one page.
 - Never copy another site's assets. Borrow the mechanic, rebuild the content. jaykay.design is a reference, and it also lists Moniepoint, fintech and the same title, so ours must not look like his.
 - Never put keys or passwords in the repository.
-- Brand: follow `BRAND.md` ("Receipt": Schibsted Grotesk + JetBrains Mono, black/white with marigold #F2A900). Use the CSS tokens, never raw hex. Marigold is a fill, not a text colour on white.
+- Brand: follow `BRAND.md` ("Receipt": Funnel Display headings, Schibsted Grotesk body, Martian Mono; black/white with marigold #F2A900; never Bricolage Grotesque or JetBrains Mono, which jaykay.design uses). Use the CSS tokens, never raw hex. Marigold is a fill, not a text colour on white.
 - Layout values (to confirm once the hero is designed): max content width 1272px, big containers 16px radius, section gap 160px on phones.
 - Dev server: `npm run dev` (live reload, phone on the same Wi-Fi via the Network URL).
