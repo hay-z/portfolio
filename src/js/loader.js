@@ -6,7 +6,6 @@
   if (!loader) return;
   if (!root.classList.contains("is-loading")) { loader.remove(); return; }
   window.loaderStarted = true; // tells the safety timeout in <head> not to cut in
-  try { sessionStorage.setItem("loaderSeen", "1"); } catch (e) {}
 
   // [text, show percentage]
   const LINES = [

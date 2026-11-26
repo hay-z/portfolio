@@ -8,11 +8,11 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <script>
-    /* Decide before first paint whether the loader plays: once per tab session, never with reduced motion.
-       Add ?loader to the URL to force it. The timeout is a safety net in case loader.js never runs. */
+    /* Decide before first paint whether the loader plays: every visit, except with reduced motion.
+       Add ?loader to the URL to force it anyway. The timeout is a safety net in case loader.js never runs. */
     try {
       var force = /[?&]loader\b/.test(location.search);
-      if (force || (!sessionStorage.getItem("loaderSeen") && !matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      if (force || !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("is-loading");
         setTimeout(function () { if (!window.loaderStarted) document.documentElement.classList.remove("is-loading"); }, 4000);
       }
