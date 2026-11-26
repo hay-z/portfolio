@@ -13,10 +13,12 @@
   const SPACING_PHONE = 32;
   const RADIUS_DESKTOP = 190;   // reach of the bulge
   const RADIUS_PHONE = 140;
-  const PUSH = 0.16;            // how far points move outward, as a share of the radius
+  const PUSH = 0.05;            // how far points move outward, as a share of the radius (small: a gentle shift, cells don't open up)
   const FOLLOW = 0.16;          // how quickly the bulge catches up with the pointer (0–1 per frame)
   const FADE_IN = 0.08, FADE_OUT = 0.05; // how quickly the effect appears / disappears
-  const REST = 0.55;            // opacity of the grid at rest (0–1); keep it faint so text on top reads first
+  const REST = 0.35;            // opacity of the grid at rest (0–1); keep it faint so text on top reads first
+  const HIGHLIGHT = 0.3;        // how far lines near the pointer darken toward ink (0–1); keep it subtle
+  const GLOW = 0.55;            // strength of the marigold dots near the pointer (0–1)
 
   const css = getComputedStyle(document.documentElement);
   const token = (name, fallback) => (css.getPropertyValue(name).trim() || fallback);
@@ -94,7 +96,7 @@
         for (const q of links) {
           const f = (p.f + q.f) / 2;
           if (f < 0.02) continue;
-          ctx.strokeStyle = rgba(mix(LINE, INK, Math.min(1, f * 1.1)), REST + (1 - REST) * Math.min(1, f * 3));
+          ctx.strokeStyle = rgba(mix(LINE, INK, HIGHLIGHT * Math.min(1, f * 1.4)), REST + (0.8 - REST) * Math.min(1, f * 2));
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
         }
       }
@@ -107,13 +109,15 @@
         ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2); ctx.fill();
         continue;
       }
-      if (p.f > 0.35) { // glow halo
-        const g = (p.f - 0.35) / 0.65;
-        ctx.fillStyle = rgba(ACCENT, 0.28 * g);
-        ctx.beginPath(); ctx.arc(p.x, p.y, 4 + 6 * g, 0, Math.PI * 2); ctx.fill();
+      if (p.f > 0.45) { // soft glow halo
+        const g = (p.f - 0.45) / 0.55;
+        ctx.fillStyle = rgba(ACCENT, 0.14 * g * GLOW / 0.55);
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3 + 3 * g, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.fillStyle = p.f > 0.55 ? rgba(ACCENT, 1) : rgba(mix(LINE, INK, p.f * 1.6), 1);
-      ctx.beginPath(); ctx.arc(p.x, p.y, 1.4 + 1.6 * p.f, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = p.f > 0.5
+        ? rgba(ACCENT, GLOW * Math.min(1, (p.f - 0.3) * 1.6))
+        : rgba(mix(LINE, INK, HIGHLIGHT * p.f * 1.4), REST + (0.8 - REST) * p.f);
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.3 + 0.7 * p.f, 0, Math.PI * 2); ctx.fill();
     }
   }
 
