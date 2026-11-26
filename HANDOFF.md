@@ -9,11 +9,12 @@ Following Jaykay's "Building a portfolio with Claude Code" playbook.
   - 10M+ is Moniepoint's total user count: always the platform's reach.
   - Open to full-time senior roles and contract work.
 - **References:** board at https://claude.ai/artifact/6pH42mVg3a7ZELL5uwadfr (favourite: jaykay.design; caution: he also lists Moniepoint/fintech/same title, so ours must not look like his).
-- **Hero concepts:** five prototypes at https://claude.ai/artifact/YLNMQHExRpat4MPD6N78ny
-  (two cursors, payment state machine [recommended], POS receipt, live props editor, seam). Choice not made yet.
-- **Day 2 setup (this folder):** static site in `src/`, `npm run build` minifies to `dist/`, `npm run dev` live-reload server, `vercel.json`, `CLAUDE.md` rules. One local commit.
+- **Hero concepts:** five prototypes at https://claude.ai/artifact/YLNMQHExRpat4MPD6N78ny. Concept 02 (payment button + state machine) was chosen and built as a first pass.
+- **Day 2 setup:** static site in `src/`, `npm run build` minifies to `dist/`, `npm run dev` live-reload server, `vercel.json`, `CLAUDE.md` rules.
+- **Hosting:** GitHub repo https://github.com/hay-z/portfolio (public, `main`). Vercel project `portfolio` is connected to it, so every push to `main` deploys to https://portfolio-beta-umber-2l7b8kggqz.vercel.app.
+- **Blank canvas:** `src/` was reset to an empty white page to start iterating afresh. The build, dev server and Vercel setup are unchanged.
+  - The first-pass payment hero is kept in git at commit `2ed7dcb` (`git show 2ed7dcb:src/js/hero.js`) if any of it is wanted back.
 
 ## Next
-1. Create GitHub repo `portfolio` and push this folder (`git remote add origin ...`, `git push -u origin main`).
-2. Import the repo on Vercel (vercel.com/new), deploy, get the live link.
-3. Pick the hero concept, then build it (Day 3).
+1. Iterate on the design from the blank canvas.
+2. Optional: point a custom domain at the Vercel project.
