@@ -1,6 +1,6 @@
 // Hero mesh grid: a faint grid of dots and lines on white. Around the cursor (or a finger on phones)
-// the nearby lines darken slightly and the closest dots glow marigold; the grid itself stays still.
-// The highlight fades out when the pointer leaves. Colours come from the brand tokens in style.css.
+// the grid bulges gently outward and the lines and dots there turn marigold.
+// It tracks the pointer instantly (no trailing) and fades out when the pointer leaves. Colours come from the brand tokens in style.css.
 (() => {
   const hero = document.getElementById("hero");
   const canvas = hero && hero.querySelector(".hero-grid");
@@ -13,18 +13,17 @@
   const SPACING_PHONE = 32;
   const RADIUS_DESKTOP = 190;   // reach of the bulge
   const RADIUS_PHONE = 140;
-  const PUSH = 0;               // how far points move outward, as a share of the radius (0 = no warping, the grid stays still)
+  const PUSH = 0.06;            // how far points move outward, as a share of the radius (small: a gentle bulge, cells don't open up)
   const FOLLOW = 1;             // how quickly the highlight catches up with the pointer (1 = instantly, no trailing)
   const FADE_IN = 0.08, FADE_OUT = 0.05; // how quickly the effect appears / disappears
   const REST = 0.22;            // opacity of the grid at rest (0–1); keep it faint so text on top reads first
-  const HIGHLIGHT = 0.3;        // how far lines near the pointer darken toward ink (0–1); keep it subtle
+  const HIGHLIGHT = 0.75;       // how far lines in the bulge turn marigold (0–1)
   const GLOW = 0.55;            // strength of the marigold dots near the pointer (0–1)
 
   const css = getComputedStyle(document.documentElement);
   const token = (name, fallback) => (css.getPropertyValue(name).trim() || fallback);
   const rgb = hex => { const h = hex.replace("#", ""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
   const LINE = rgb(token("--line", "#E6E6E3"));
-  const INK = rgb(token("--ink", "#141414"));
   const ACCENT = rgb(token("--accent", "#F2A900"));
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
@@ -86,7 +85,7 @@
     }
     ctx.stroke();
 
-    // 2. Darkened lines near the pointer.
+    // 2. Marigold lines in the bulge.
     if (strength > 0.001) {
       for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
         const p = P[j * cols + i];
@@ -96,13 +95,13 @@
         for (const q of links) {
           const f = (p.f + q.f) / 2;
           if (f < 0.02) continue;
-          ctx.strokeStyle = rgba(mix(LINE, INK, HIGHLIGHT * Math.min(1, f * 1.4)), REST + (0.8 - REST) * Math.min(1, f * 2));
+          ctx.strokeStyle = rgba(mix(LINE, ACCENT, HIGHLIGHT * Math.min(1, f * 1.4)), REST + (0.85 - REST) * Math.min(1, f * 2));
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
         }
       }
     }
 
-    // 3. Dots: faint everywhere, ink near the pointer, marigold glow on the closest.
+    // 3. Dots: faint everywhere, marigold in the bulge, with a soft glow on the closest.
     for (const p of P) {
       if (p.f < 0.02) {
         ctx.fillStyle = rgba(LINE, REST);
@@ -116,7 +115,7 @@
       }
       ctx.fillStyle = p.f > 0.5
         ? rgba(ACCENT, GLOW * Math.min(1, (p.f - 0.3) * 1.6))
-        : rgba(mix(LINE, INK, HIGHLIGHT * p.f * 1.4), REST + (0.8 - REST) * p.f);
+        : rgba(mix(LINE, ACCENT, HIGHLIGHT * Math.min(1, p.f * 1.4)), REST + (0.85 - REST) * p.f);
       ctx.beginPath(); ctx.arc(p.x, p.y, 1.3 + 0.7 * p.f, 0, Math.PI * 2); ctx.fill();
     }
   }
