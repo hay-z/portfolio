@@ -1,0 +1,57 @@
+/* Tokens. Placeholder palette until the hero direction is chosen. */
+:root {
+  --bg: #f1f2f4;
+  --surface: #ffffff;
+  --ink: #101418;
+  --muted: #5b6470;
+  --line: #dce0e6;
+  --grid: rgba(16, 20, 24, .055);
+  --accent: #2346f5;
+  --ok: #0f9d58;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --max: 1272px;
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0f12; --surface: #161a1f; --ink: #e8ebef; --muted: #98a1ac;
+    --line: #262c34; --grid: rgba(232, 235, 239, .05); --accent: #7d93ff; --ok: #34c77b;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100svh; display: flex; flex-direction: column;
+  background-color: var(--bg); color: var(--ink);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  font: 16px/1.55 var(--font-sans);
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.mono { font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em; }
+
+.bar {
+  width: 100%; max-width: var(--max); margin: 0 auto;
+  padding: 20px var(--gutter);
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted);
+}
+.status { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent); }
+
+.hero {
+  flex: 1; width: 100%; max-width: var(--max); margin: 0 auto;
+  padding: 12vh var(--gutter) 64px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+.eyebrow { color: var(--muted); margin: 0; }
+h1 {
+  margin: 0; font-weight: 700; letter-spacing: -0.035em; line-height: .98;
+  font-size: clamp(44px, 9vw, 120px); text-wrap: balance;
+}
+.sub { margin: 0; max-width: 46ch; font-size: clamp(17px, 1.6vw, 21px); color: var(--muted); }
+.note { margin: 24px 0 0; color: var(--muted); }
