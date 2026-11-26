@@ -10,6 +10,7 @@
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#f1f2f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -22,12 +23,51 @@
   </header>
 
   <main class="hero">
-    <p class="mono eyebrow">Lagos, NG · <span id="clock">--:--</span> WAT</p>
-    <h1>I design fintech <br>and build it.</h1>
-    <p class="sub">Senior Product Designer &amp; Design Engineer at Moniepoint, a platform serving 10M+ people across Nigeria.</p>
+    <div class="intro">
+      <p class="mono eyebrow">Lagos, NG · <span id="clock">--:--</span> WAT</p>
+      <h1>I design fintech <br>and build it.</h1>
+      <p class="sub">Senior Product Designer &amp; Design Engineer at Moniepoint, a platform serving 10M+ people across Nigeria.</p>
+    </div>
+
+    <section class="demo" id="demo" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <h2 id="demo-title" class="mono eyebrow">A payment, and the logic behind it</h2>
+        <p class="demo-lede">Good payment design covers the failures, not only the happy path. Pick an outcome, then press Pay.</p>
+      </div>
+
+      <div class="demo-body">
+        <div class="phone">
+          <div class="phone-title">Send money</div>
+          <div class="who">
+            <div class="avatar" aria-hidden="true">AO</div>
+            <div><div class="who-name">Adaeze Okafor</div><div class="who-sub">GTBank •••• 4821</div></div>
+          </div>
+          <div class="amount">₦50,000.00</div>
+          <div class="row"><span>Fee</span><b>₦10.00</b></div>
+          <div class="row"><span>Arrives</span><b>Instantly</b></div>
+          <button type="button" class="pay" id="pay">Pay ₦50,000</button>
+        </div>
+
+        <div class="machine">
+          <div class="outcomes" role="group" aria-label="Payment outcome">
+            <span class="mono outcomes-label">Outcome</span>
+            <button type="button" class="chip" data-outcome="success" aria-pressed="true">Success</button>
+            <button type="button" class="chip" data-outcome="declined" aria-pressed="false">Insufficient funds</button>
+            <button type="button" class="chip" data-outcome="timeout" aria-pressed="false">Network timeout</button>
+          </div>
+          <svg class="diagram" id="diagram" role="img" aria-label="Payment state machine: idle, validating, processing, then success, declined, or timeout, which retries processing."></svg>
+          <div class="log mono" id="log" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <p class="mono demo-foot">Sample data. Nothing is sent.</p>
+      <p class="visually-hidden" id="announce" aria-live="polite"></p>
+    </section>
+
     <p class="mono note">New site in progress. The current portfolio is at <a href="https://habeebazeez.online/">habeebazeez.online</a>.</p>
   </main>
 
   <script src="/js/main.js" defer></script>
+  <script src="/js/hero.js" defer></script>
 </body>
 </html>
