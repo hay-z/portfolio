@@ -43,6 +43,41 @@ main { display: block; }
 .hero { position: relative; min-height: 100svh; display: flex; background: var(--bg); overflow: hidden; }
 .hero-grid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .hero > .container { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap;
+  padding-block: 24px;
+  font: 400 13px/1.4 var(--font-mono); font-stretch: 75%; letter-spacing: .02em; color: var(--muted);
+}
+.topbar-name { color: var(--ink); font-weight: 500; }
+.topbar-status { display: inline-flex; align-items: center; gap: 8px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--tint); flex: none; }
+
+.hero-body {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 2.4vw, 32px);
+  padding-block: clamp(48px, 10vh, 120px);
+}
+.hero-title {
+  margin: 0;
+  font: 800 clamp(40px, 6.6vw, 104px)/.95 var(--font-display); letter-spacing: -0.04em;
+  color: var(--ink); text-wrap: balance;
+}
+/* Two clean lines on wide screens; natural wrapping on phones. */
+@media (min-width: 900px) { .hero-title .line { display: block; white-space: nowrap; } }
+.hero-sub { margin: 0; max-width: 50ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
+  border-radius: 10px; font: 600 15px/1 var(--font-body); text-decoration: none;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-ink { background: var(--ink); color: var(--bg); }
+.btn-accent { background: var(--accent); color: var(--on-accent); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
