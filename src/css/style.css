@@ -16,6 +16,7 @@
   --font-mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --gutter: max(20px, env(safe-area-inset-left, 0px));
+  --max: 1272px; /* max content width (CLAUDE.md layout values) */
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -33,7 +34,12 @@ body {
   background: var(--bg); color: var(--ink);
   font: 400 16px/1.5 var(--font-body);
 }
-main { padding: 24px var(--gutter); }
+main { display: block; }
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---------- Hero (empty canvas for now) ---------- */
+.hero { min-height: 100svh; display: flex; background: var(--bg); }
+.hero > .container { flex: 1; display: flex; flex-direction: column; }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
