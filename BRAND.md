@@ -16,7 +16,7 @@ The tokens live at the top of `src/css/style.css`. Use the tokens in code, never
 | `--accent` | `#F2A900` | `#FFC233` | Marigold. Fills, highlights, the loader caret, status dots |
 | `--on-accent` | `#141414` | `#141414` | Text or icons sitting on marigold |
 | `--tint` | `#FFF3D1` | `#3A2F12` | Soft marigold background for tags and highlights |
-| `--term-bg` | `#141414` | `#0D0D0D` | Loader / terminal surfaces |
+| `--term-bg` | `#0A0A0A` | `#0A0A0A` | Loader / terminal surfaces (terminal black, darker than `--ink` so the reveal to white is as strong as possible) |
 | `--term-ink` | `#D6D6D2` | `#D6D6D2` | Terminal text |
 | `--term-dim` | `#8A8A85` | `#8A8A85` | Terminal prompt `>` and percentages |
 

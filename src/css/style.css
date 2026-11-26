@@ -7,7 +7,7 @@
   --accent: #F2A900;      /* marigold: a fill, not a text colour on white */
   --on-accent: #141414;
   --tint: #FFF3D1;
-  --term-bg: #141414;
+  --term-bg: #0A0A0A;  /* terminal black */
   --term-ink: #D6D6D2;
   --term-dim: #8A8A85;
 
@@ -24,7 +24,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #141414; --ink: #F0F0EC; --muted: #A3A39E; --line: #2A2A28;
-    --accent: #FFC233; --tint: #3A2F12; --term-bg: #0D0D0D;
+    --accent: #FFC233; --tint: #3A2F12;
     color-scheme: dark;
   }
 }
