@@ -112,3 +112,5 @@ a { color: inherit; text-underline-offset: 3px; }
 }
 @keyframes loader-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .loader-caret { animation: none; } }
+
+.hero-title abbr { text-decoration: none; }
