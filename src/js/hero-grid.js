@@ -1,6 +1,6 @@
 // Hero mesh grid: a faint grid of dots and lines on white. Around the cursor (or a finger on phones)
-// the grid bulges outward like a lens, the nearby lines darken and the closest dots glow marigold.
-// It eases back when the pointer leaves. Colours come from the brand tokens in style.css.
+// the nearby lines darken slightly and the closest dots glow marigold; the grid itself stays still.
+// The highlight fades out when the pointer leaves. Colours come from the brand tokens in style.css.
 (() => {
   const hero = document.getElementById("hero");
   const canvas = hero && hero.querySelector(".hero-grid");
@@ -13,10 +13,10 @@
   const SPACING_PHONE = 32;
   const RADIUS_DESKTOP = 190;   // reach of the bulge
   const RADIUS_PHONE = 140;
-  const PUSH = 0.05;            // how far points move outward, as a share of the radius (small: a gentle shift, cells don't open up)
-  const FOLLOW = 0.16;          // how quickly the bulge catches up with the pointer (0–1 per frame)
+  const PUSH = 0;               // how far points move outward, as a share of the radius (0 = no warping, the grid stays still)
+  const FOLLOW = 1;             // how quickly the highlight catches up with the pointer (1 = instantly, no trailing)
   const FADE_IN = 0.08, FADE_OUT = 0.05; // how quickly the effect appears / disappears
-  const REST = 0.35;            // opacity of the grid at rest (0–1); keep it faint so text on top reads first
+  const REST = 0.22;            // opacity of the grid at rest (0–1); keep it faint so text on top reads first
   const HIGHLIGHT = 0.3;        // how far lines near the pointer darken toward ink (0–1); keep it subtle
   const GLOW = 0.55;            // strength of the marigold dots near the pointer (0–1)
 
