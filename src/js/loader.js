@@ -169,6 +169,7 @@
     if (phase === "gate") enter();
     else if (phase === "typing") finish();
   }
-  loader.addEventListener("pointerdown", onInput);
+  // "click", not "pointerdown": on phones only a completed tap counts as permission to play sound.
+  loader.addEventListener("click", onInput);
   addEventListener("keydown", onInput);
 })();
