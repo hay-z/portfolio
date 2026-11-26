@@ -16,9 +16,9 @@
     ["Almost there, hang on", true],
     ["Welcome to my space", false]
   ];
-  const CHAR_MS = 10;       // time per typed character
-  const LINE_PAUSE_MS = 70; // gap between lines
-  const HOLD_MS = 380;      // pause on the last line before the exit
+  const CHAR_MS = 18;       // time per typed character
+  const LINE_PAUSE_MS = 140; // gap between lines
+  const HOLD_MS = 600;      // pause on the last line before the exit
   const EXIT_MS = 550;      // must match the CSS transition on .loader.is-leaving
 
   const list = loader.querySelector(".loader-lines");
