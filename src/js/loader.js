@@ -14,11 +14,11 @@
 
   // [text, show percentage]
   const LINES = [
-    ["Initializing portfolio website", true],
-    ["Loading assets and dependencies", true],
-    ["Connecting you to the good life", true],
-    ["Almost there, hang on", true],
-    ["Welcome to my space", false]
+    ["Initializing portfolio website...", true],
+    ["Loading assets and dependencies...", true],
+    ["Connecting you to the good life...", true],
+    ["Almost there, hang on.", true],
+    ["Welcome to my space.", false]
   ];
   const GATE_TEXT = matchMedia("(pointer: coarse)").matches ? "Tap to enter" : "Press any key or click to enter";
   const CHAR_MS = 18;        // time per typed character

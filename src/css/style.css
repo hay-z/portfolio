@@ -43,7 +43,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .is-loading .loader,
 .loader.is-leaving {
   position: fixed; inset: 0; z-index: 100;
-  display: grid; place-items: center;
+  display: flex; align-items: center; justify-content: center;
   padding: 0 var(--gutter);
   background: var(--term-bg); color: var(--term-ink);
   font: 400 clamp(13px, 1.4vw, 18px)/1.6 var(--font-mono);
@@ -53,9 +53,12 @@ a { color: inherit; text-underline-offset: 3px; }
   transform: translateY(-100%);
   transition: transform .55s cubic-bezier(.76, 0, .24, 1);
 }
-.loader-lines { width: min(680px, 100%); display: grid; gap: clamp(12px, 1.2vw, 16px); }
+.loader-lines { width: min(680px, 100%); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(12px, 1.2vw, 16px); }
 .loader-row { display: flex; justify-content: space-between; gap: 16px; }
-.loader-text { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.loader-text { min-width: 0; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+/* Small phones: shrink so the longest line and its [100%] stay on one line. */
+@media (max-width: 399px) { .is-loading .loader, .loader.is-leaving { font-size: 12px; } }
+@media (max-width: 359px) { .is-loading .loader, .loader.is-leaving { font-size: 10.5px; } .loader-row { gap: 10px; } }
 .loader-prompt, .loader-pct { color: var(--term-dim); }
 .loader-pct { flex: none; font-variant-numeric: tabular-nums; }
 .loader-caret {
