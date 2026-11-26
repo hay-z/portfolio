@@ -1,14 +1,41 @@
-/* Blank canvas. Tokens and layout get added as the design takes shape. */
-:root { color-scheme: light; }
+/* Brand: "Receipt" — see BRAND.md. Use these tokens, never raw hex values. */
+:root {
+  --bg: #FFFFFF;
+  --ink: #141414;
+  --muted: #5F5F5F;
+  --line: #E6E6E3;
+  --accent: #F2A900;      /* marigold: a fill, not a text colour on white */
+  --on-accent: #141414;
+  --tint: #FFF3D1;
+  --term-bg: #141414;
+  --term-ink: #D6D6D2;
+  --term-dim: #8A8A85;
+
+  --font-display: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141414; --ink: #F0F0EC; --muted: #A3A39E; --line: #2A2A28;
+    --accent: #FFC233; --tint: #3A2F12; --term-bg: #0D0D0D;
+    color-scheme: dark;
+  }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; min-height: 100svh;
-  background: #ffffff; color: #111111;
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--ink);
+  font: 400 16px/1.5 var(--font-body);
 }
-main { padding: 24px max(20px, env(safe-area-inset-left, 0px)); }
+main { padding: 24px var(--gutter); }
 a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- Loader ---------- */
 .loader { display: none; }
@@ -17,9 +44,9 @@ a { color: inherit; text-underline-offset: 3px; }
 .loader.is-leaving {
   position: fixed; inset: 0; z-index: 100;
   display: grid; place-items: center;
-  padding: 0 max(20px, env(safe-area-inset-left, 0px));
-  background: #111111; color: #c8c8c8;
-  font: 400 clamp(13px, 1.7vw, 24px)/1.6 ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  padding: 0 var(--gutter);
+  background: var(--term-bg); color: var(--term-ink);
+  font: 400 clamp(13px, 1.7vw, 24px)/1.6 var(--font-mono);
   cursor: pointer; user-select: none;
 }
 .loader.is-leaving {
@@ -29,10 +56,11 @@ a { color: inherit; text-underline-offset: 3px; }
 .loader-lines { width: min(900px, 100%); display: grid; gap: clamp(12px, 1.4vw, 20px); }
 .loader-row { display: flex; justify-content: space-between; gap: 16px; }
 .loader-text { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
-.loader-prompt, .loader-pct { color: #6e6e6e; }
+.loader-prompt, .loader-pct { color: var(--term-dim); }
 .loader-pct { flex: none; font-variant-numeric: tabular-nums; }
 .loader-caret {
   display: inline-block; width: .6em; height: 1.1em; margin-left: 2px; vertical-align: -.2em;
-  background: #c8c8c8; animation: loader-blink 1s steps(1) infinite;
+  background: var(--accent); animation: loader-blink 1s steps(1) infinite;
 }
 @keyframes loader-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .loader-caret { animation: none; } }
