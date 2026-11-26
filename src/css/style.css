@@ -19,8 +19,10 @@
   --max: 1272px; /* max content width (CLAUDE.md layout values) */
   color-scheme: light;
 }
+/* Dark mode follows the visitor's setting, except while <html data-theme="light"> is set
+   (light only for now; remove that attribute in both HTML pages to turn dark mode back on). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #141414; --ink: #F0F0EC; --muted: #A3A39E; --line: #2A2A28;
     --accent: #FFC233; --tint: #3A2F12; --term-bg: #0D0D0D;
     color-scheme: dark;
