@@ -266,3 +266,24 @@ a:hover .roll > span, a:focus-visible .roll > span { transform: translateY(-100%
   .bp, .idc-body, .idc-fields .f, .idc-band, .idc-photo { transition: none; }
   .caret.blink { animation: none; }
 }
+
+/* ---------- Loader ----------
+   "Initializing portfolio website": a bar in the middle of the screen draws ruler ticks (about 2.2s),
+   then slides up onto the stage's top ruler and hands over to the code build. Skipped with reduced motion. */
+.ld { display: none; }
+html.loading .ld, .ld.out { display: block; position: fixed; inset: 0; z-index: 100; background: var(--paper); cursor: progress; }
+.ld.out { background: transparent; transition: background-color .45s ease; pointer-events: none; }
+html.loading .band-title .ln > span { animation-play-state: paused; }
+.ld-row { position: absolute; left: 0; top: 0; width: 0; transition: transform .55s cubic-bezier(.7,0,.2,1); }
+.ld-bar { position: relative; height: .8rem; }
+.ld-bar::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); opacity: .5; transition: opacity .2s; }
+.ld-fill { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p, 0) * 100%);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px .8rem); transition: opacity .35s ease; }
+.ld-fill::after { content: ""; position: absolute; right: -1px; top: -.5rem; bottom: -.5rem; width: 2px; background: var(--accent); }
+.ld-meta { display: flex; justify-content: space-between; margin-top: 1.4rem; font: 500 1.2rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-72); transition: opacity .2s; }
+.ld-meta b { font-weight: 500; color: var(--ink); }
+.ld-meta .pct { font-variant-numeric: tabular-nums; color: var(--accent); }
+.ld.done .ld-meta, .ld.done .ld-fill::after, .ld.done .ld-bar::before { opacity: 0; }
+.ld.done .ld-fill { opacity: .35; }   /* ticks soften to ruler grey... */
+.ld.out .ld-fill { opacity: 0; transition-duration: .45s; } /* ...and the real ruler underneath takes over */
+@media (max-width: 899px) { .ld-meta { font-size: 10px; } }

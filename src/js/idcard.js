@@ -138,5 +138,7 @@
     stage.classList.add("has-replayed");
     start();
   });
-  start();
+  // If a page loader is showing, it holds the build until it hands over.
+  if (document.documentElement.classList.contains("loading")) addEventListener("loader:done", () => start(), { once: true });
+  else start();
 })();
