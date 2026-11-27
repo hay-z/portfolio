@@ -6,9 +6,83 @@
   <title>Habeeb Azeez</title>
   <meta name="description" content="Habeeb Azeez is a senior product designer and design engineer in Lagos.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter+Tight:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <main></main>
+  <!--
+    Layout study of the heronaiapp.com hero (Awwwards SOTD), rebuilt from scratch.
+    Their logo, illustration, copy and paid fonts are NOT used: placeholders stand in.
+    Local study only; don't push until it's been made our own.
+  -->
+  <div class="page">
+    <header class="hd">
+      <a class="hd-logo" href="/" aria-label="Home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-word">WORDMARK</span>
+      </a>
+      <nav class="hd-nav" aria-label="Main">
+        <a class="nav-cell has-menu" href="#"><span class="roll"><span>Product</span><span aria-hidden="true">Product</span></span></a>
+        <a class="nav-cell" href="#"><span class="roll"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a>
+        <a class="nav-cell has-menu" href="#"><span class="roll"><span>Resources</span><span aria-hidden="true">Resources</span></span></a>
+        <a class="nav-cell" href="#"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
+        <a class="nav-cell nav-cta" href="#"><span class="roll"><span>Contact us</span><span aria-hidden="true">Contact us</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </nav>
+      <button class="hd-menu" type="button" aria-label="Menu">Menu</button>
+    </header>
+
+    <main class="hero" id="hero">
+      <section class="stage" id="stage" aria-label="Interactive drawing">
+        <span class="plus tl" aria-hidden="true"></span><span class="plus tr" aria-hidden="true"></span>
+        <span class="plus bl" aria-hidden="true"></span><span class="plus br" aria-hidden="true"></span>
+        <span class="ruler ruler-top" aria-hidden="true"></span>
+        <span class="ruler ruler-bottom" aria-hidden="true"></span>
+        <span class="ruler ruler-left" aria-hidden="true"></span>
+
+        <svg class="construct" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
+          <path d="M12 72 V96 H60" />
+          <path d="M82 30 H98 V86 H86" />
+          <path d="M70 46 H94" />
+          <path d="M16 78 H58" />
+        </svg>
+
+        <div class="art" id="art">
+          <div class="art-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 100 42" preserveAspectRatio="none"><path d="M0 0 L100 42 M100 0 L0 42" /></svg>
+            <span>Illustration placeholder · 750 × 330</span>
+          </div>
+          <button class="marker" type="button" style="left:23%;top:62%" data-code="NOTE 01" data-text="Placeholder note one." aria-label="Open note 01"></button>
+          <button class="marker" type="button" style="left:58%;top:64%" data-code="NOTE 02" data-text="Placeholder note two, a little longer." aria-label="Open note 02"></button>
+          <button class="marker" type="button" style="left:47%;top:28%" data-code="NOTE 03" data-text="Placeholder note three." aria-label="Open note 03"></button>
+        </div>
+
+        <div class="cross" id="cross" aria-hidden="true">
+          <span class="cross-h"></span><span class="cross-v"></span>
+          <span class="cross-plus"></span>
+          <span class="cross-xy"><span id="cx">X:0PX</span><span id="cy">Y:0PX</span></span>
+          <span class="cross-hint">Click and drag to reveal notes</span>
+        </div>
+        <div class="select" id="select" aria-hidden="true"></div>
+      </section>
+
+      <section class="band">
+        <h1 class="band-title"><span class="ln"><span>A placeholder headline</span></span> <span class="ln"><span>that fills two lines here</span></span></h1>
+        <div class="band-sub">
+          <p>Placeholder description for this study. It sits in the middle column and runs to about three lines at desktop width, like the original.</p>
+        </div>
+        <a class="band-cta" href="#"><span class="roll"><span>Discover more</span><span aria-hidden="true">Discover more</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <div class="band-ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>Item one</span><span>Item two</span><span>Item three</span><span>Item one</span><span>Item two</span><span>Item three</span>
+            <span>Item one</span><span>Item two</span><span>Item three</span><span>Item one</span><span>Item two</span><span>Item three</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/hero.js" defer></script>
 </body>
 </html>
