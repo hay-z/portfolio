@@ -1,4 +1,4 @@
-/* Study of the heronaiapp.com hero. Colours and proportions measured from the original at 1440px.
+/* Hero layout inspired by the heronaiapp.com hero; proportions follow it at 1440px, colours and content are ours.
    Sizes use rem tied to viewport width on desktop (1rem = 1440/172.8 = 8.33px at 1440px), like the original. */
 :root {
   --paper: #F3F2EE;
