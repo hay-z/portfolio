@@ -164,11 +164,11 @@ a:hover .roll > span, a:focus-visible .roll > span { transform: translateY(-100%
 }
 
 
-/* ---------- ID card (layered) ----------
-   At rest: card with clearance, origin, track record and talks, hanging from a lanyard.
-   Hover (or tap) the card: it separates into body, design layer, photo and code; the lanyard fades out. */
+/* ---------- ID card, built by code ----------
+   Code on the left types out; each finished line drops its piece onto the card on the right (about 2.6s).
+   At rest the card sways on its lanyard. Hover or tap a line to lift its piece; hover a piece to light its line. */
 .idc { --k: 1.15; position: absolute; left: 50%; top: 58%; width: 320px; height: 202px; margin: -101px 0 0 -160px;
-  transform-style: preserve-3d; transform: rotateX(40deg) rotateZ(-28deg) scale(var(--k)); transition: translate .75s cubic-bezier(.3,.1,.2,1); --fx: 28px; --fy: -36px; }
+  transform-style: preserve-3d; transform: rotateX(40deg) rotateZ(-28deg) scale(var(--k)); }
 .idc-layer { position: absolute; inset: 0; border-radius: 14px; transition: transform .75s cubic-bezier(.3,.1,.2,1), opacity .45s, border-color .45s; }
 .idc-body { background: var(--card-face); border: 1.5px solid var(--ink); }
 .idc-body::after { content: ""; position: absolute; inset: 0; border-radius: 14px; background: repeating-linear-gradient(45deg, var(--ink-40) 0 1px, transparent 1px 6px); opacity: .18; }
@@ -186,25 +186,79 @@ a:hover .roll > span, a:focus-visible .roll > span { transform: translateY(-100%
 .idc-band .sig::after { content: "SIGNATURE"; position: absolute; left: 0; top: 11px; font-size: 5.5px; letter-spacing: .12em; }
 .idc-photo .photo { position: absolute; left: 7%; top: 24%; width: 25%; height: 58%; border: 1.25px solid var(--ink); border-radius: 5px; background: var(--card-face); overflow: hidden; }
 .idc-photo svg { width: 100%; height: 100%; display: block; }
-.idc-code { opacity: 0; background: rgba(28, 28, 28, .95); border: 1px solid #111; padding: 14px 16px; overflow: hidden; }
-.idc-code pre { margin: 0; font: 500 9.5px/1.55 var(--mono); color: #E9E7E1; white-space: pre; text-transform: none; }
-.idc-code .t { color: #F0A35E; } .idc-code .a { color: #9FB4C7; } .idc-code .s { color: #C8D69B; } .idc-code .c { color: #8B8A85; }
 .idc-lanyard { position: absolute; left: 50%; top: -168px; width: 200px; height: 182px; margin-left: -100px; overflow: visible; pointer-events: none; transition: opacity .35s; }
 .idc-lanyard .strap { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; }
 .idc-lanyard .stitch { fill: none; stroke: var(--ink-72); stroke-width: .8; stroke-dasharray: 3 3; }
 .idc-lanyard .clip-body { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }
 .idc-lanyard .clip-in { fill: none; stroke: var(--ink); stroke-width: 1.1; }
-.art.open .idc { translate: -60px 70px; }
-.art.open .idc-print { border-color: var(--ink-72); transform: translate3d(var(--fx), var(--fy), 40px); }
-.art.open .idc-photo { transform: translate3d(calc(var(--fx) * 2), calc(var(--fy) * 2), 80px); }
-.art.open .idc-code { opacity: 1; transform: translate3d(calc(var(--fx) * 3), calc(var(--fy) * 3), 120px); }
-.art.open .idc-lanyard { opacity: 0; }
-.idc-hit { position: absolute; inset: 0; cursor: pointer; z-index: 3; }
-.idc-callouts { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
-.idc-callout { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .8rem; font: 500 1.2rem var(--mono); text-transform: uppercase; color: var(--ink); white-space: nowrap; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .4s; }
-.idc-callout::before { content: ""; width: 4.4rem; height: 1px; background: var(--accent); }
-.idc-callout span { color: var(--ink-72); }
-.idc-callout.code { color: var(--accent); }
-.art.open.placed .idc-callout { opacity: 1; transform: none; }
-@media (max-width: 899px) { .idc { --k: .9; --fx: 20px; --fy: -26px; } .art.open .idc { --k: .72; translate: 22px 40px; } .idc-callout { font-size: 9px; } .idc-callout span { display: none; } .idc-callout::before { width: 2rem; } }
-@media (prefers-reduced-motion: reduce) { .idc, .idc-layer, .idc-lanyard, .idc-callout { transition: none; } }
+@property --sway { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.art { left: 66%; }
+.idc { transform: rotateX(40deg) rotateZ(calc(-28deg + var(--sway))) scale(var(--k)); }
+.idc.idle { animation: sway 5.5s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { --sway: -1.6deg; } 50% { --sway: 1.6deg; } }
+
+/* Pieces: hidden while building, dropped in when their line finishes. */
+.idc-print { transform-style: preserve-3d; }
+.bp { transition: opacity .35s ease-out, transform .5s cubic-bezier(.2,.9,.3,1.15), color .25s, border-color .25s; }
+.idc.building .bp:not(.on) { opacity: 0; transform: translate3d(0, 0, 36px); }
+.idc.building .idc-lanyard.bp:not(.on) { transform: translateY(-24px); }
+/* Body starts as a dashed wireframe; the closing "/>" turns it solid. */
+.idc-body { transition: background-color .4s, border-color .4s, box-shadow .6s; }
+.idc.building:not(.done) .idc-body { background: transparent; border-style: dashed; border-color: var(--ink-72); }
+.idc.building:not(.done) .idc-body::after, .idc.building:not(.done) .idc-slot, .idc.building:not(.done) .idc-guilloche { opacity: 0; }
+.idc-body::after, .idc-slot, .idc-guilloche { transition: opacity .5s; }
+.idc.building.done .idc-body { box-shadow: 0 0 0 2px var(--accent); }
+.idc.building.done.settled .idc-body { box-shadow: 0 0 0 2px transparent; }
+
+/* Lift: one piece rises off the card. */
+.idc-fields .f, .idc-band { transition: transform .35s cubic-bezier(.2,.9,.3,1.15), color .2s; }
+.idc-fields .f.lift { transform: translateZ(22px); color: var(--accent); }
+.idc-fields .f.lift dt { color: var(--accent); }
+.idc-band.lift { transform: translateZ(18px); color: var(--accent); border-color: var(--accent); }
+.idc-photo { transition: transform .45s cubic-bezier(.2,.9,.3,1.15); }
+.idc-photo.lift { transform: translate3d(14px, -18px, 46px); }
+.idc-photo.lift .photo { border-color: var(--accent); }
+.idc-body.lift { border-color: var(--accent); }
+.idc-lanyard.lift .strap, .idc-lanyard.lift .clip-body { stroke: var(--accent); }
+
+/* Code panel */
+.bcode { position: absolute; left: 8rem; top: 50%; transform: translateY(-50%); z-index: 3; width: 56rem;
+  font: 500 1.35rem/2.3rem var(--mono); color: var(--ink); text-transform: none; }
+.bcode-hd { display: flex; justify-content: space-between; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-72); border-bottom: 1px solid var(--line); padding-bottom: .8rem; margin-bottom: 1rem; }
+.bcode-lines { position: relative; }
+.cl { position: relative; display: block; white-space: pre; padding-left: 4.4rem; margin-left: -1rem; border-left: 2px solid transparent; cursor: default; outline: none; transition: background-color .2s, border-color .2s; }
+.cl::before { content: attr(data-n); position: absolute; left: 1rem; color: var(--line); }
+.cl .txt { display: inline-block; clip-path: inset(0 calc(100% - var(--c, 0ch)) 0 0); }
+.cl[data-k] { cursor: pointer; }
+.cl.hot { background: color-mix(in srgb, var(--accent) 9%, transparent); border-left-color: var(--accent); }
+.cl:focus-visible { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.cl .t { color: var(--accent); } .cl .a { color: #3E5C76; } .cl .s { color: #5B6B2E; } .cl .c { color: var(--ink-72); }
+.caret { position: absolute; top: .35rem; width: .8rem; height: 1.6rem; background: var(--accent); left: calc(4.4rem + var(--c, 0ch)); }
+.caret.blink { animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.bcode-ft { margin-top: 1.2rem; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-72); display: flex; gap: 1.6rem; align-items: center; }
+.bcode-ft .ok { color: var(--accent); opacity: 0; transition: opacity .3s; }
+.bcode.compiled .bcode-ft .ok { opacity: 1; }
+.replay { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: .5rem 1rem; cursor: pointer; margin-left: auto; }
+.replay:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+/* Phones: code becomes a short scrolling strip above the card. */
+@media (max-width: 899px) {
+  .art { left: 50%; top: 63%; }
+  .idc { --k: .66; }
+  .bcode { left: 2.4rem; right: 2.4rem; top: 3.2rem; transform: none; width: auto; font-size: 10.5px; line-height: 18px; }
+  .bcode-hd, .bcode-ft { font-size: 9px; }
+  .bcode-hd { margin-bottom: 4px; padding-bottom: 4px; }
+  .bcode-lines { height: 72px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; mask: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+  .bcode-lines::-webkit-scrollbar { display: none; }
+  .cl { padding-left: 30px; margin-left: 0; }
+  .cl::before { left: 6px; }
+  .caret { top: 3px; height: 12px; width: 6px; left: calc(30px + var(--c, 0ch)); }
+  .bcode-ft { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .idc.idle { animation: none; }
+  .bp, .idc-body, .idc-fields .f, .idc-band, .idc-photo { transition: none; }
+  .caret.blink { animation: none; }
+}

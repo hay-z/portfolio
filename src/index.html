@@ -41,17 +41,13 @@
 
         <div class="guides" id="guides" aria-hidden="true"></div>
 
-        <div class="art" id="art">
-          <!-- Layered ID card, built by js/idcard.js. Hover or tap the card to take it apart. -->
-          <div class="idc" id="idc" aria-hidden="true"></div>
-          <button class="idc-hit" type="button" id="idcHit" aria-label="ID card: clearance design and code, self-taught, track record Brass, Halo Invest and Voyage Control, speaker at DevFest, TekiFest and Design Matters Lagos. Press to separate it into design and code layers." aria-pressed="false"></button>
-          <div class="idc-callouts" aria-hidden="true">
-            <div class="idc-callout code" data-for="idc-code">Code <span>· the component that renders it</span></div>
-            <div class="idc-callout" data-for="idc-photo">Photo window</div>
-            <div class="idc-callout" data-for="idc-print">Design layer <span>· clearance, origin, record, talks</span></div>
-            <div class="idc-callout" data-for="idc-body">Card body <span>· CR80 · 85.60 × 53.98 mm</span></div>
-          </div>
+        <div class="bcode" id="bcode" role="group" aria-label="The code that draws the ID card. Focus a line to highlight its part of the card.">
+          <div class="bcode-hd" aria-hidden="true"><span>IdCard.tsx</span><span>Lagos, NG</span></div>
+          <div class="bcode-lines" id="blines"></div>
+          <div class="bcode-ft"><span class="ok">✓ Rendered</span><button class="replay" type="button" id="replay">Replay</button></div>
         </div>
+
+        <div class="art" id="art"><div class="idc" id="idc" aria-hidden="true"></div></div>
 
         <div class="cross" id="cross" aria-hidden="true">
           <span class="cross-h"></span><span class="cross-v"></span>
