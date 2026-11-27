@@ -131,6 +131,13 @@
   idc.addEventListener("pointerleave", () => light(null, false));
   // Keep the stage's drag-select from starting inside the code panel; a click there during the build skips it.
   panel.addEventListener("pointerdown", e => { e.stopPropagation(); if (!built && !e.target.closest(".replay")) finish(); });
-  document.getElementById("replay").addEventListener("click", () => { panel.closest(".stage").classList.add("has-replayed"); start(); });
+  // The Replay hint shows until someone has used Replay once, remembered across reloads and visits.
+  const stage = panel.closest(".stage"), SEEN = "ha-replayed";
+  try { if (localStorage.getItem(SEEN)) stage.classList.add("has-replayed"); } catch (e) {}
+  document.getElementById("replay").addEventListener("click", () => {
+    stage.classList.add("has-replayed");
+    try { localStorage.setItem(SEEN, "1"); } catch (e) {}
+    start();
+  });
   start();
 })();
