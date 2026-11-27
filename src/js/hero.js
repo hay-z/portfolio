@@ -11,9 +11,47 @@
   const markers = [...stage.querySelectorAll(".marker")];
   let drag = null;
 
+  // ---------- Measurement guides ----------
+  // Positions as fractions of the drawing box, taken from the original drawing's columns and floors.
+  const COLS = [0, .129, .143, .229, .28, .397, .409, .592, .606, .713, .739, .874, 1];
+  const ROWS = [0, .054, .364, .444, .479, .805, 1];
+  const guides = document.getElementById("guides");
+  const sets = {};
+  function buildGuides() {
+    guides.innerHTML = "";
+    const s = stage.getBoundingClientRect(), a = art.getBoundingClientRect();
+    const ax = a.left - s.left, ay = a.top - s.top, aw = a.width, ah = a.height;
+    const inset = 2.4 * parseFloat(getComputedStyle(document.documentElement).fontSize); // stays inside the rulers
+    const L = inset, R = s.width - inset, T = inset, B = s.height - inset;
+    const make = (cls, x, y, w, h) => { const d = document.createElement("span"); d.className = cls; Object.assign(d.style, { left: x + "px", top: y + "px", width: w ? w + "px" : "", height: h ? h + "px" : "" }); return d; };
+    for (const side of ["left", "right", "top", "bot"]) {
+      const g = document.createElement("div");
+      g.className = "guide-set " + side;
+      if (side === "left" || side === "right") {
+        ROWS.forEach(f => g.appendChild(make("g-h", L, ay + f * ah, R - L)));
+        g.appendChild(make("g-v brand", side === "left" ? L : R, ay, 0, ah));
+      } else {
+        COLS.forEach(f => g.appendChild(make("g-v", ax + f * aw, T, 0, B - T)));
+        g.appendChild(make("g-h brand", ax, side === "top" ? T : B, aw));
+      }
+      guides.appendChild(g);
+      sets[side] = g;
+    }
+  }
+  function showGuides(p) {
+    const s = stage.getBoundingClientRect();
+    const left = p.x < s.width / 2, top = p.y < s.height / 2;
+    sets.left.classList.toggle("on", left); sets.right.classList.toggle("on", !left);
+    sets.top.classList.toggle("on", top); sets.bot.classList.toggle("on", !top);
+  }
+  function hideGuides() { Object.values(sets).forEach(g => g.classList.remove("on")); }
+  buildGuides();
+  if ("ResizeObserver" in window) new ResizeObserver(buildGuides).observe(stage);
+
   const local = e => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
 
   function moveCross(p) {
+    showGuides(p);
     stage.style.setProperty("--x", p.x + "px");
     stage.style.setProperty("--y", p.y + "px");
     cx.textContent = `X:${Math.round(p.x)}PX`;
@@ -44,7 +82,7 @@
   }
 
   stage.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { stage.classList.add("is-hover"); moveCross(local(e)); } });
-  stage.addEventListener("pointerleave", () => stage.classList.remove("is-hover"));
+  stage.addEventListener("pointerleave", () => { stage.classList.remove("is-hover"); hideGuides(); });
   stage.addEventListener("pointermove", e => {
     if (e.pointerType !== "mouse") return;
     const p = local(e);

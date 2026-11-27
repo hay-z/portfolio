@@ -66,8 +66,20 @@ a:hover .roll > span, a:focus-visible .roll > span { transform: translateY(-100%
 .ruler-top { top: 1rem; } .ruler-bottom { bottom: 1rem; }
 .ruler-left { left: 1rem; top: 2.8rem; bottom: 2.8rem; width: .8rem; background: repeating-linear-gradient(180deg, var(--line) 0 1px, transparent 1px 1.6rem); }
 
-.construct { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.construct path { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; opacity: .7; }
+/* Measurement guides: on hover, the two edges nearest the cursor show an orange line plus dashed
+   guides aligned to the drawing, fading toward the middle. Built by hero.js. */
+.guides { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.guide-set { position: absolute; inset: 0; opacity: 0; transition: opacity .4s; }
+.guide-set.on { opacity: .64; }
+.guide-set.left { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 12%, transparent 42%); mask-image: linear-gradient(90deg, #000 0, #000 12%, transparent 42%); }
+.guide-set.right { -webkit-mask-image: linear-gradient(270deg, #000 0, #000 12%, transparent 42%); mask-image: linear-gradient(270deg, #000 0, #000 12%, transparent 42%); }
+.guide-set.top { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 18%, transparent 55%); mask-image: linear-gradient(180deg, #000 0, #000 18%, transparent 55%); }
+.guide-set.bot { -webkit-mask-image: linear-gradient(0deg, #000 0, #000 18%, transparent 55%); mask-image: linear-gradient(0deg, #000 0, #000 18%, transparent 55%); }
+.g-h, .g-v { position: absolute; }
+.g-h { height: 1px; background: repeating-linear-gradient(90deg, var(--ink-72) 0 4px, transparent 4px 8px); }
+.g-v { width: 1px; background: repeating-linear-gradient(180deg, var(--ink-72) 0 4px, transparent 4px 8px); }
+.g-h.brand { background: var(--accent); }
+.g-v.brand { background: var(--accent); }
 
 .art { position: absolute; left: 50%; top: 50%; width: 75rem; max-width: calc(100% - 6rem); aspect-ratio: 750 / 330; transform: translate(-50%, -46%); }
 
