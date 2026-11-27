@@ -103,12 +103,16 @@
     }
     finish(); if (lines.scrollHeight > lines.clientHeight) lines.scrollTop = 0;
   }
-  function start() {
+  // The build plays on the first visit only; after that the finished card shows straight away. Replay always plays it.
+  const PLAYED = "ha-card-built";
+  function start(replay) {
     cancelAnimationFrame(raf); built = false;
     idc.className = "idc building"; idc.querySelectorAll(".on").forEach(p => p.classList.remove("on"));
     rows.forEach(r => { delete r.dataset.done; r.querySelector(".txt").style.setProperty("--c", "0ch"); });
     caret.classList.remove("blink"); panel.classList.remove("compiled"); lines.scrollTop = 0;
-    if (reduce) { finish(); return; }
+    let played = false;
+    try { played = !!localStorage.getItem(PLAYED); localStorage.setItem(PLAYED, "1"); } catch (e) {}
+    if (reduce || (played && !replay)) { finish(); return; }
     setTimeout(() => { t0 = performance.now(); raf = requestAnimationFrame(tick); }, 350);
   }
 
@@ -137,7 +141,7 @@
   document.getElementById("replay").addEventListener("click", () => {
     stage.classList.add("has-replayed");
     try { localStorage.setItem(SEEN, "1"); } catch (e) {}
-    start();
+    start(true);
   });
   start();
 })();
