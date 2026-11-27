@@ -70,10 +70,6 @@ a:hover .roll > span, a:focus-visible .roll > span { transform: translateY(-100%
 .construct path { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; opacity: .7; }
 
 .art { position: absolute; left: 50%; top: 50%; width: 75rem; max-width: calc(100% - 6rem); aspect-ratio: 750 / 330; transform: translate(-50%, -46%); }
-.art-placeholder { position: absolute; inset: 0; border: 1px solid var(--ink); display: grid; place-items: center; }
-.art-placeholder svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.art-placeholder path { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; fill: none; }
-.art-placeholder span { position: relative; font: 500 1.2rem var(--mono); text-transform: uppercase; color: var(--ink-72); background: var(--paper); padding: .4rem .8rem; }
 
 .marker { position: absolute; width: 1.4rem; height: 1.4rem; margin: -.7rem 0 0 -.7rem; background: var(--accent); z-index: 3; animation: fadeLoop 1.5s ease-in-out infinite alternate; }
 @keyframes fadeLoop { from { opacity: 1; } to { opacity: .45; } }
