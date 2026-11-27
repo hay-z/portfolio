@@ -131,6 +131,6 @@
   idc.addEventListener("pointerleave", () => light(null, false));
   // Keep the stage's drag-select from starting inside the code panel; a click there during the build skips it.
   panel.addEventListener("pointerdown", e => { e.stopPropagation(); if (!built && !e.target.closest(".replay")) finish(); });
-  document.getElementById("replay").addEventListener("click", start);
+  document.getElementById("replay").addEventListener("click", () => { panel.closest(".stage").classList.add("has-replayed"); start(); });
   start();
 })();
