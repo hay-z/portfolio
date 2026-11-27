@@ -42,6 +42,15 @@
         <div class="guides" id="guides" aria-hidden="true"></div>
 
         <div class="art" id="art">
+          <!-- Layered ID card, built by js/idcard.js. Hover or tap the card to take it apart. -->
+          <div class="idc" id="idc" aria-hidden="true"></div>
+          <button class="idc-hit" type="button" id="idcHit" aria-label="ID card: clearance design and code, self-taught, track record Brass, Halo Invest and Voyage Control, speaker at DevFest, TekiFest and Design Matters Lagos. Press to separate it into design and code layers." aria-pressed="false"></button>
+          <div class="idc-callouts" aria-hidden="true">
+            <div class="idc-callout code" data-for="idc-code">Code <span>· the component that renders it</span></div>
+            <div class="idc-callout" data-for="idc-photo">Photo window</div>
+            <div class="idc-callout" data-for="idc-print">Design layer <span>· clearance, origin, record, talks</span></div>
+            <div class="idc-callout" data-for="idc-body">Card body <span>· CR80 · 85.60 × 53.98 mm</span></div>
+          </div>
         </div>
 
         <div class="cross" id="cross" aria-hidden="true">
@@ -73,6 +82,7 @@
     <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" /><feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" /></filter>
   </svg>
 
+  <script src="/js/idcard.js" defer></script>
   <script src="/js/hero.js" defer></script>
   <script src="/js/liquid.js" defer></script>
 </body>

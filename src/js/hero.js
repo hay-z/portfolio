@@ -12,16 +12,16 @@
   let drag = null;
 
   // ---------- Measurement guides ----------
-  // Positions as fractions of the drawing box (viewBox 750 × 330), aligned to the ID card:
-  // card edges, photo window, text column, centre/clip and chip; card top, photo, name, band, bottom.
-  const COLS = [215, 239, 319, 337, 375, 470, 510, 535].map(x => x / 750);
-  const ROWS = [104, 148, 190, 248, 272, 306].map(y => y / 330);
-  const CARD = { l: 215 / 750, r: 535 / 750, t: 104 / 330, b: 306 / 330 }; // orange edge lines span the card
+  // Guides follow the ID card's on-screen outline (its edges, quarter lines and centre).
+  const COLS = [0, .25, .5, .75, 1];
+  const ROWS = [0, .5, 1];
+  const CARD = { l: 0, r: 1, t: 0, b: 1 }; // orange edge lines span the card
   const guides = document.getElementById("guides");
   const sets = {};
   function buildGuides() {
     guides.innerHTML = "";
-    const s = stage.getBoundingClientRect(), a = art.getBoundingClientRect();
+    const target = art.querySelector(".idc-body") || art; // measure the card itself when it's there
+    const s = stage.getBoundingClientRect(), a = target.getBoundingClientRect();
     const ax = a.left - s.left, ay = a.top - s.top, aw = a.width, ah = a.height;
     const inset = 2.4 * parseFloat(getComputedStyle(document.documentElement).fontSize); // stays inside the rulers
     const L = inset, R = s.width - inset, T = inset, B = s.height - inset;
