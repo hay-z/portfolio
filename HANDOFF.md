@@ -14,7 +14,9 @@ Following Jaykay's "Building a portfolio with Claude Code" playbook.
 - **Hosting:** GitHub repo https://github.com/hay-z/portfolio (public, `main`). Vercel project `portfolio` is connected to it, so every push to `main` deploys to https://portfolio-beta-umber-2l7b8kggqz.vercel.app.
 - **Blank canvas:** `src/` was reset to an empty white page to start iterating afresh. The build, dev server and Vercel setup are unchanged.
   - The first-pass payment hero is kept in git at commit `2ed7dcb` (`git show 2ed7dcb:src/js/hero.js`) if any of it is wanted back.
+- **Redesign attempt 1 ("Receipt"), 26 Nov 2026:** terminal loader with sound, Receipt brand (Funnel Display / Schibsted Grotesk / Martian Mono, marigold), interactive mesh-grid hero. Scrapped on 27 Nov and saved on branch `receipt-v1`. References gathered along the way: https://claude.ai/artifact/JswDEzatvatHSQV49mW3AR (avoid metic.studio and jaykay.design patterns).
+- **Blank canvas again (27 Nov 2026):** `redesign` is back to an empty white page. No brand chosen.
 
 ## Next
-1. Iterate on the design from the blank canvas.
+1. Start the redesign again from the blank canvas on the `redesign` branch.
 2. Optional: point a custom domain at the Vercel project.
