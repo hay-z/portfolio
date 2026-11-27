@@ -121,8 +121,9 @@ a:hover .roll > span, a:focus-visible .roll > span { transform: translateY(-100%
 .cross-plus::before { left: 50%; top: 0; width: 2px; height: 100%; margin-left: -1px; }
 .cross-plus::after { top: 50%; left: 0; height: 2px; width: 100%; margin-top: -1px; }
 .cross-xy { position: absolute; left: var(--x, 0); top: var(--y, 0); transform: translate(calc(-100% - 1rem), .6rem); display: grid; font-size: 1.2rem; line-height: 1.3; color: var(--ink-72); text-align: right; }
-/* Hint beside the cursor: points people to Replay. Hides once they've used it. */
-.cross-hint { position: absolute; left: var(--x, 0); top: var(--y, 0); transform: translate(1.4rem, .8rem); width: 26rem; padding: 1rem 1.2rem; background: var(--tip); color: #fff; font-size: 1.4rem; line-height: 1.4; transition: opacity .2s; }
+/* Hint beside the cursor: appears after the first build, points people to Replay, hides once they've used it. */
+.cross-hint { position: absolute; left: var(--x, 0); top: var(--y, 0); transform: translate(1.4rem, .8rem); width: 26rem; padding: 1rem 1.2rem; background: var(--tip); color: #fff; font-size: 1.4rem; line-height: 1.4; opacity: 0; transition: opacity .2s; }
+.stage.show-hint .cross-hint { opacity: 1; }
 .stage.has-replayed .cross-hint, .stage.is-dragging .cross-hint { opacity: 0; }
 .select { position: absolute; z-index: 4; border: 1px solid var(--accent); background: rgba(180, 83, 9, .06); pointer-events: none; display: none; }
 .stage.is-dragging .select { display: block; }

@@ -87,6 +87,7 @@
     const last = rows[rows.length - 1]; last.appendChild(caret);
     caret.style.setProperty("--c", lens[lens.length - 1] + "ch"); caret.classList.add("blink");
     panel.classList.add("compiled"); idc.classList.add("idle");
+    panel.closest(".stage").classList.add("show-hint");
     built = true;
   }
   function tick(now) {
@@ -131,12 +132,10 @@
   idc.addEventListener("pointerleave", () => light(null, false));
   // Keep the stage's drag-select from starting inside the code panel; a click there during the build skips it.
   panel.addEventListener("pointerdown", e => { e.stopPropagation(); if (!built && !e.target.closest(".replay")) finish(); });
-  // The Replay hint shows until someone has used Replay once, remembered across reloads and visits.
-  const stage = panel.closest(".stage"), SEEN = "ha-replayed";
-  try { if (localStorage.getItem(SEEN)) stage.classList.add("has-replayed"); } catch (e) {}
+  // Hint card: appears once the first build finishes; hidden for the rest of the visit after Replay is clicked. A reload starts over.
+  const stage = panel.closest(".stage");
   document.getElementById("replay").addEventListener("click", () => {
     stage.classList.add("has-replayed");
-    try { localStorage.setItem(SEEN, "1"); } catch (e) {}
     start();
   });
   start();
