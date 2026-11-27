@@ -127,6 +127,9 @@ a:hover .roll > span, a:focus-visible .roll > span { transform: translateY(-100%
 .ticker-track span { display: inline-flex; align-items: center; gap: 1rem; }
 .ticker-track span::before { content: ""; width: 1rem; height: 1.1rem; background: var(--ink-72); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); opacity: .7; }
 @keyframes marqueeLeft { to { transform: translateX(-50%); } }
+/* Availability stands out in the ticker: full ink colour and an accent marker. */
+.ticker-track .hl { color: var(--ink); }
+.ticker-track .hl::before { background: var(--accent); opacity: 1; }
 
 /* ---------- Phones and tablets ---------- */
 @media (max-width: 899px) {
