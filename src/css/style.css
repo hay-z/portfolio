@@ -282,6 +282,9 @@ html.loading .band-title .ln > span { animation-play-state: paused; }
 .ld-fill::after { content: ""; position: absolute; right: -1px; top: -.5rem; bottom: -.5rem; width: 2px; background: var(--accent); }
 .ld-meta { display: flex; justify-content: space-between; margin-top: 1.4rem; font: 500 1.2rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-72); transition: opacity .2s; }
 .ld-meta b { font-weight: 500; color: var(--ink); }
+/* Same blinking amber block as the cursor at the end of the hero code. */
+.ld-caret { display: inline-block; width: .65em; height: 1.15em; margin-left: .35em; vertical-align: -.2em; background: var(--accent); animation: blink 1.05s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .ld-caret { animation: none; } }
 .ld-meta .pct { font-variant-numeric: tabular-nums; color: var(--accent); }
 .ld.done .ld-meta, .ld.done .ld-fill::after, .ld.done .ld-bar::before { opacity: 0; }
 .ld.done .ld-fill { opacity: .35; }   /* ticks soften to ruler grey... */
