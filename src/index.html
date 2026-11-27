@@ -27,7 +27,7 @@
         <a class="nav-cell" href="#about"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
         <a class="nav-cell" href="#services"><span class="roll"><span>Services</span><span aria-hidden="true">Services</span></span></a>
         <a class="nav-cell" href="#resume"><span class="roll"><span>View resume</span><span aria-hidden="true">View resume</span></span></a>
-        <a class="nav-cell nav-cta" href="#contact"><span class="roll"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="nav-cell nav-cta" href="#contact"><span class="liquid" aria-hidden="true"><span class="blob"></span><span class="blob"></span><span class="blob"></span></span><span class="roll"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span><span class="arrow" aria-hidden="true">→</span></a>
       </nav>
       <button class="hd-menu" type="button" aria-label="Menu">Menu</button>
     </header>
@@ -58,7 +58,7 @@
         <div class="band-sub">
           <p>Designing and building financial tools for business owners at Moniepoint, a platform serving 10M+ people across Nigeria.</p>
         </div>
-        <a class="band-cta" href="#work"><span class="roll"><span>View work</span><span aria-hidden="true">View work</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="band-cta" href="#work"><span class="liquid" aria-hidden="true"><span class="blob"></span><span class="blob"></span><span class="blob"></span></span><span class="roll"><span>View work</span><span aria-hidden="true">View work</span></span><span class="arrow" aria-hidden="true">→</span></a>
         <div class="band-ticker" aria-hidden="true">
           <div class="ticker-track">
             <span>Product design</span><span>Design engineering</span><span>Fintech</span><span>Lagos, NG</span><span>Open to senior full-time roles &amp; contract work</span><span>Product design</span><span>Design engineering</span><span>Fintech</span><span>Lagos, NG</span><span>Open to senior full-time roles &amp; contract work</span>
@@ -69,6 +69,12 @@
     </main>
   </div>
 
+  <!-- Goo filter for the liquid button fill: blur the blobs, then sharpen the alpha so their edges merge like liquid. -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" /><feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" /></filter>
+  </svg>
+
   <script src="/js/hero.js" defer></script>
+  <script src="/js/liquid.js" defer></script>
 </body>
 </html>
