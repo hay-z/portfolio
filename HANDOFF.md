@@ -17,6 +17,8 @@ Following Jaykay's "Building a portfolio with Claude Code" playbook.
 - **Redesign attempt 1 ("Receipt"), 26 Nov 2026:** terminal loader with sound, Receipt brand (Funnel Display / Schibsted Grotesk / Martian Mono, marigold), interactive mesh-grid hero. Scrapped on 27 Nov and saved on branch `receipt-v1`. References gathered along the way: https://claude.ai/artifact/JswDEzatvatHSQV49mW3AR (avoid metic.studio and jaykay.design patterns).
 - **Blank canvas again (27 Nov 2026):** `redesign` is back to an empty white page. No brand chosen.
 
+- **Hero study (27 Nov 2026):** framed technical-drawing hero inspired by heronaiapp.com, rebuilt with our own content (local only, not pushed). An ID card illustration version is saved on branch `hero-idcard`.
+
 ## Next
 1. Start the redesign again from the blank canvas on the `redesign` branch.
 2. Optional: point a custom domain at the Vercel project.
