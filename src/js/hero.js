@@ -12,9 +12,11 @@
   let drag = null;
 
   // ---------- Measurement guides ----------
-  // Positions as fractions of the drawing box, taken from the original drawing's columns and floors.
-  const COLS = [0, .129, .143, .229, .28, .397, .409, .592, .606, .713, .739, .874, 1];
-  const ROWS = [0, .054, .364, .444, .479, .805, 1];
+  // Positions as fractions of the drawing box (viewBox 750 × 330), aligned to the ID card:
+  // card edges, photo window, text column, centre/clip and chip; card top, photo, name, band, bottom.
+  const COLS = [215, 239, 319, 337, 375, 470, 510, 535].map(x => x / 750);
+  const ROWS = [104, 148, 190, 248, 272, 306].map(y => y / 330);
+  const CARD = { l: 215 / 750, r: 535 / 750, t: 104 / 330, b: 306 / 330 }; // orange edge lines span the card
   const guides = document.getElementById("guides");
   const sets = {};
   function buildGuides() {
@@ -29,10 +31,10 @@
       g.className = "guide-set " + side;
       if (side === "left" || side === "right") {
         ROWS.forEach(f => g.appendChild(make("g-h", L, ay + f * ah, R - L)));
-        g.appendChild(make("g-v brand", side === "left" ? L : R, ay, 0, ah));
+        g.appendChild(make("g-v brand", side === "left" ? L : R, ay + CARD.t * ah, 0, (CARD.b - CARD.t) * ah));
       } else {
         COLS.forEach(f => g.appendChild(make("g-v", ax + f * aw, T, 0, B - T)));
-        g.appendChild(make("g-h brand", ax, side === "top" ? T : B, aw));
+        g.appendChild(make("g-h brand", ax + CARD.l * aw, side === "top" ? T : B, (CARD.r - CARD.l) * aw));
       }
       guides.appendChild(g);
       sets[side] = g;
