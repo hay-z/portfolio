@@ -18,18 +18,18 @@
     items.forEach(el => io.observe(el));
   }
 
-  // Break line: fills as the gap scrolls from the bottom of the screen up to about a third of the way down.
-  // Reduced motion: shown full, no movement.
-  const brk = document.getElementById("brk");
-  if (brk) {
-    const set = p => { brk.style.setProperty("--p", p.toFixed(4)); brk.style.setProperty("--head", p > 0 && p < 1 ? 1 : 0); };
-    if (reduce) set(1);
+  // Break lines (one between every two sections): each fills as its gap scrolls from the bottom of the screen
+  // up to about a third of the way down. Reduced motion: shown full, no movement.
+  const brks = [...document.querySelectorAll(".brk")];
+  if (brks.length) {
+    const set = (brk, p) => { brk.style.setProperty("--p", p.toFixed(4)); brk.style.setProperty("--head", p > 0 && p < 1 ? 1 : 0); };
+    if (reduce) brks.forEach(b => set(b, 1));
     else {
       let queued = false;
       const update = () => {
         queued = false;
-        const r = brk.getBoundingClientRect(), mid = r.top + r.height / 2, vh = innerHeight;
-        set(Math.min(1, Math.max(0, (vh - mid) / (vh * 0.62))));
+        const vh = innerHeight;
+        brks.forEach(b => { const r = b.getBoundingClientRect(), mid = r.top + r.height / 2; set(b, Math.min(1, Math.max(0, (vh - mid) / (vh * 0.62)))); });
       };
       const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
       addEventListener("scroll", onScroll, { passive: true });
